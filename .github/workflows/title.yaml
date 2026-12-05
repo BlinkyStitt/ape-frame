@@ -26,3 +26,7 @@ jobs:
           env:
               TITLE: ${{ github.event.pull_request.title }}
           run: cz check --message "$TITLE"
+
+concurrency:
+  group: pr-ci-title.yaml-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
