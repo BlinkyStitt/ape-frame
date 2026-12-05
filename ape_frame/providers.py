@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, Optional
 
 from ape.api import UpstreamProvider, Web3Provider
 from ape.exceptions import ProviderError
@@ -60,10 +60,13 @@ class FrameProvider(Web3Provider, UpstreamProvider):
 
         self._web3 = None
 
-    def _make_request(self, endpoint: str, parameters: list) -> Any:
+    def _make_request(self, endpoint: str, parameters: Optional[list] = None) -> Any:
         try:
             return super()._make_request(endpoint, parameters)
         except HTTPError as err:
+            if err.response is None:
+                raise FrameProviderError(str(err)) from err
+
             response_data = err.response.json()
             if "error" not in response_data:
                 raise FrameProviderError(str(err)) from err

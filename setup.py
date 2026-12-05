@@ -55,6 +55,9 @@ setup(
     include_package_data=True,
     install_requires=[
         "eth-ape>=0.6.0,<0.7.0",
+        "evm-trace==0.1.0a24",  # Matches the trace API used by Ape 0.6.
+        "numpy<2",  # Ape 0.6 uses pandas 1.x, which needs the NumPy 1.x ABI.
+        "setuptools<82",  # eth-keyfile 0.6 still imports pkg_resources.
     ],
     python_requires=">=3.8,<4",
     extras_require=extras_require,
