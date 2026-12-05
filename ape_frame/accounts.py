@@ -5,6 +5,7 @@ from ape.types import AddressType, MessageSignature, SignableMessage, Transactio
 from eth_account._utils.legacy_transactions import serializable_unsigned_transaction_from_dict
 from eth_account.messages import _hash_eip191_message
 from eth_utils.curried import keccak
+from hexbytes import HexBytes
 from web3 import HTTPProvider, Web3
 
 
@@ -43,10 +44,11 @@ class FrameAccount(AccountAPI):
 
             return None
 
-        return MessageSignature(  # type: ignore[call-arg]
-            v=raw_signature[64],
-            r=raw_signature[0:32],
-            s=raw_signature[32:64],
+        signature = HexBytes(raw_signature)
+        return MessageSignature(
+            v=signature[64],
+            r=signature[:32],
+            s=signature[32:64],
         )
 
     def sign_transaction(self, txn: TransactionAPI, **signer_options) -> Optional[TransactionAPI]:
@@ -62,9 +64,10 @@ class FrameAccount(AccountAPI):
 
             return None
 
-        txn.signature = TransactionSignature(  # type: ignore[call-arg]
-            v=raw_signature[64],
-            r=raw_signature[0:32],
-            s=raw_signature[32:64],
+        signature = HexBytes(raw_signature)
+        txn.signature = TransactionSignature(
+            v=signature[64],
+            r=signature[:32],
+            s=signature[32:64],
         )
         return txn

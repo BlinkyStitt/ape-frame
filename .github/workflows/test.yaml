@@ -16,7 +16,7 @@ jobs:
         - name: Install Dependencies
           run: |
             python -m pip install --upgrade pip
-            pip install .[lint]
+            pip install ".[lint]"
 
         - name: Run Black
           run: black --check .
@@ -40,7 +40,7 @@ jobs:
         - name: Install Dependencies
           run: |
             python -m pip install --upgrade pip
-            pip install .[lint,test]
+            pip install ".[lint,test]"
 
         - name: Run MyPy
           run: mypy .
@@ -64,7 +64,7 @@ jobs:
         - name: Install Dependencies
           run: |
             python -m pip install --upgrade pip
-            pip install .[test]
+            pip install ".[test]"
 
         - name: Run Tests
           run: pytest -m "not fuzzing" -n 0 -s --cov
